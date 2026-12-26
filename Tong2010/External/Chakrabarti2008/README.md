@@ -12,9 +12,9 @@ assumption, the probabilities `p(i)` that the nodes are infected follow the syst
 | Lean | Source | Statement | Argument |
 | --- | --- | --- | --- |
 | [`External.Chakrabarti2008.exponential_decay`](Sis.lean#L227) | Theorems 3 and 4 | if `b λ < d`, the sum of the probabilities is at most `n (1 - d + b λ)ᵗ` | the source's: NLDS is at most its linearization `S = (1 - d) I + b A` |
-| [`External.Chakrabarti2008.lingers`](Sis.lean#L265) | Theorem 2, without the case of equality | if `b λ > d`, there is a positive constant that the sum exceeds from some time on, for every initial state but the healthy one | the formalization's: the pairing with the positive eigenvector `u` of `A` grows while it is small |
-| [`External.Chakrabarti2008.sir_below`](Sir.lean#L87) | Section 6.3, conjectured | in the SIR model, if `b λ < d`, the number of nodes that are ever infected is at most a constant times the initial one | the formalization's: a combination of the pairings of `u` with the two states does not increase |
-| [`External.Chakrabarti2008.sir_above`](Sir.lean#L149) | Section 6.3, conjectured | in the SIR model, if `b λ > d`, the number of nodes that are ever infected is, from some time on, at least a positive constant | the formalization's: the pairing with `u` grows while few nodes were infected |
+| [`External.Chakrabarti2008.lingers`](Sis.lean#L265) | Theorem 2, without the case of equality | if `b λ > d`, there is a positive constant that the sum exceeds from some time on, for every initial state but the healthy one | the formalization's: the sum `⟨u, p⟩ = Σ u(i) p(i)`, for the positive eigenvector `u` of `A`, grows by a constant factor while it is small |
+| [`External.Chakrabarti2008.sir_below`](Sir.lean#L87) | Section 6.3, conjectured | in the SIR model, if `b λ < d`, the number of nodes that are ever infected is at most a constant times the initial one | the formalization's: `⟨u, 1 - s⟩ + c ⟨u, x⟩` does not increase, for the probabilities `s` and `x` that a node is susceptible and infective and a constant `c` |
+| [`External.Chakrabarti2008.sir_above`](Sir.lean#L149) | Section 6.3, conjectured | in the SIR model, if `b λ > d`, the number of nodes that are ever infected is, from some time on, at least a positive constant | the formalization's: `⟨u, x⟩` grows by a constant factor while few nodes were infected |
 
 - For the theorem above the threshold, the source quotes a criterion on the eigenvalues of the linearization at
   `0`, which gives stability below the threshold but not the converse. The case of equality, `b λ = d`, is false
