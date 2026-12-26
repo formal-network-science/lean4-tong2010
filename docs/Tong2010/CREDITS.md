@@ -32,7 +32,8 @@ How it was made:
   the journal version and of later work, and the argument on the threshold itself in Section 11 of the report.
 - The main session ran the audit of the axioms, the route check and Comparator.
 
-Figures, from the start (2026-12-26 07:13 PST) to the commit that completes [`REPORT.md`](REPORT.md) (2026-12-26 08:10 PST):
+Figures, from the start (2026-12-26 07:13 PST) to the commit that completes [`REPORT.md`](REPORT.md) (2026-12-26
+08:10 PST):
 
 - Elapsed time: 0.95 h.
 - Sub-agents: 3, one at a time, with 0.3 h of work in all.
@@ -46,4 +47,5 @@ Figures, from the start (2026-12-26 07:13 PST) to the commit that completes [`RE
 
 The figures come from the transcript of the session (`session_stats.py` of the skill). Those of the main session
 cover everything that it did in that time, those of the sub-agents the three named above. They leave out what
-came after that commit: these credits, the metadata of the submission and the last checks.
+came after that commit: these credits, the metadata of the submission, one work added to the literature section
+of the report, and the last checks.

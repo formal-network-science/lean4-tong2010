@@ -422,6 +422,11 @@ nodes.
   X-centrality and targeted immunization", SIAM Journal on Mathematics of Data Science 3 (2021), 656–675,
   <https://doi.org/10.1137/20M1352132>, <https://arxiv.org/abs/2002.12309>, uses the non-backtracking matrix
   (read in the abstract).
+- S. Elahi, P. Mürmann and P. Thiran, "Learn to vaccinate: combining structure learning and effective
+  vaccination for epidemic and outbreak control", ICML 2025, <https://arxiv.org/abs/2506.15397>, gives
+  algorithms that find the largest eigen-drop, up to a precision, on trees and on graphs of bounded treewidth
+  with a fixed number of deleted nodes. It names approximation guarantees for the heuristics as an open problem
+  (read in the abstract and in part).
 - L. Avena and others, "Network node immunization: improving Netshield algorithm through random rooted forests",
   preprint of June 2026, <https://arxiv.org/abs/2606.04131>, proposes a variant of NetShield (read in the
   abstract).
