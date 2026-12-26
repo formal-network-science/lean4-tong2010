@@ -1,0 +1,271 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Tong and others 2010: the vulnerability of large graphs"
+  description: >-
+    A Lean 4 formalization of the mathematical claims of H. Tong, B. A. Prakash, C. Tsourakakis, T.
+    Eliassi-Rad, C. Faloutsos and D. H. Chau, "On the Vulnerability of Large Graphs" (IEEE International
+    Conference on Data Mining, 1091-1096, 2010).
+
+
+    The vulnerability of a connected graph is the first eigenvalue lambda of its adjacency matrix. Proved:
+    1/lambda is the epidemic threshold of the susceptible-infected-susceptible model of Chakrabarti and
+    others (2008), in which the infection probabilities follow a nonlinear system; lambda is the rate of
+    growth of the numbers of walks and closed walks; the Shield-value of a set of nodes, computed from lambda
+    and its eigenvector, is an upper bound of the decrease of lambda when the set is deleted, and its term of
+    first order.
+
+
+    The three algorithms of the paper for choosing k nodes are programs whose operations are counted.
+    The two exhaustive ones are optimal, each for its own objective, and NetShield, whose cost is linear in the
+    number of edges for a fixed k, selects at each step a node that gives the highest Shield-value with those
+    selected before. The paper says that NetShield finds the best set; a path with five nodes is a
+    counterexample.
+
+
+    The threshold of the cited model is proved too, except in the case of equality, where the theorem of the
+    cited work fails. The experiments of the paper are not formalized.
+  authors:
+    - "The-Anh Vu-Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "The-Anh Vu-Le"
+
+classification:
+  arxiv: ["math.CO", "cs.SI", "cs.DS", "math.SP"]
+  msc2020: ["05C50", "05C82", "05C85", "15A18", "92D30", "68W40"]
+
+sources:
+  - title: "On the Vulnerability of Large Graphs"
+    authors:
+      - "Hanghang Tong"
+      - "B. Aditya Prakash"
+      - "Charalampos Tsourakakis"
+      - "Tina Eliassi-Rad"
+      - "Christos Faloutsos"
+      - "Duen Horng Chau"
+    id: "doi:10.1109/icdm.2010.54"
+    type: "article"
+    location: "2010 IEEE International Conference on Data Mining, 1091-1096"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      The paper states its claims in its text and gives short reasons for some of them, without formal proofs.
+      The proofs follow these reasons; the other arguments are the formalization's. Three claims are proved in a
+      corrected form.
+  - title: "Epidemic thresholds in real networks"
+    authors:
+      - "Deepayan Chakrabarti"
+      - "Yang Wang"
+      - "Chenxi Wang"
+      - "Jurij Leskovec"
+      - "Christos Faloutsos"
+    id: "doi:10.1145/1284680.1284681"
+    type: "article"
+    location: "ACM Transactions on Information and System Security 10 (4), article 13 (2008)"
+    relationship: "adapts"
+    note: >-
+      The epidemic threshold 1/lambda. The exponential extinction below it (Theorems 3 and 4) is proved by the
+      source's argument. The persistence above it is proved by the formalization's own argument, a pairing with
+      the positive eigenvector, and without the case of equality, in which the source's Theorem 2 fails. The
+      threshold of the susceptible-infective-recovered model, which the source conjectures, is proved in the
+      library for the corresponding system, by the formalization's own argument.
+  - title: "Authoritative sources in a hyperlinked environment"
+    authors:
+      - "Jon M. Kleinberg"
+    id: "doi:10.1145/324133.324140"
+    type: "article"
+    location: "Journal of the ACM 46 (5), 604-632 (1999)"
+    relationship: "adapts"
+    note: >-
+      The convergence of the authority and hub weights (Theorems 3.1 and 3.2), for the adjacency matrix of a
+      connected undirected graph that is not bipartite, by the source's argument. In the library, not in the
+      Challenge.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026"
+    relationship: "independent"
+    note: >-
+      Lean 4 (December 2026), arxiv/2607.14048, a formalization of H. P. Dung and N. H. Phuc, "An epidemic
+      threshold set for networks": the same system for the susceptible-infected-susceptible model, with the
+      extinction below 1/lambda and, above it, the convergence to a positive fixed point when the recovery rate
+      is below 1. Found after the proofs were written; not used. It does not treat the Shield-value or the
+      algorithms.
+  - id: "https://github.com/vltanh/lean4-markov-chains"
+    relationship: "builds-on"
+    note: >-
+      The theorem of Perron and Frobenius for irreducible matrices, and the convergence of the powers of a
+      primitive matrix.
+
+status:
+  scope: >-
+    Every mathematical claim of the paper is stated and proved: the first eigenvalue and its eigenvector
+    (Section 2), the epidemic threshold and the counts of paths and loops (Section 3), the Shield-value and
+    its relation to the decrease of the first eigenvalue (Section 4), the algorithms Com-Eigs, Com-Eval and
+    NetShield with their costs (Section 5), and the claims of Section 6 and of the footnotes on immunization,
+    on the susceptible-infective-recovered model and on HITS. The claims that do not hold as worded are proved
+    in the closest correct form, and refuted as worded by theorems of the library (fidelity.divergences). The
+    results of other works on which the claims rest are proved, with no assumption. The claims on the
+    susceptible-infective-recovered model and on HITS, the arithmetic of the two estimated times and some
+    auxiliary claims are in the library, not in the Challenge. Not formalized, since they are no mathematical
+    claims: the experiments of Section 6, and the related work, whose citations only give context.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-6"]
+      framework: "Claude Code 2.1.358, in the VS Code extension"
+      tool_setup: >-
+        The formalize-math-paper skill, version 4.8.3
+        (https://github.com/vltanh/formalize-math-paper): a main session that wrote the inventory, the
+        statements, the proofs and the documents, and sub-agents (3 in all, one at a time) that reviewed the statements, the
+        proofs and the documents independently.
+      cost:
+        wall_time: "0.95 h elapsed; 0.3 h of sub-agent work"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: >-
+        The maintainer asked for the formalization of the paper with the formalize-math-paper skill. Its rules
+        and the conventions of the collection settled the other choices.
+  spend_usd: "not tracked"
+  notes: >-
+    The maintainer chose the paper; Claude Code, with Claude Opus 5.6, wrote the formalization and the
+    documents, with independent agent reviews of the statements, the proofs, the findings and the literature.
+    No person has reviewed the proofs. See docs/Tong2010/CREDITS.md in the repository at the submitted commit.
+
+fidelity:
+  divergences: >-
+    Corrected claims. The paper says that NetShield finds the set of k nodes with the highest Shield-value;
+    proved is that each node that it selects gives the highest Shield-value with those selected before it, and
+    a path with five nodes refutes the stronger claim (E1). The paper calls Com-Eigs the best known method to
+    get the optimal solution of Problem 3, the choice of the highest Shield-value; proved is that it finds the
+    largest eigen-drop, and a tree shows that the two choices can differ (E5). The estimate of 3 months for
+    Com-Eval is corrected to 955 days (E6). The equivalence of HITS with the ranking by the first eigenvector is
+    proved for the graphs that are not bipartite, and refuted on a tree (E8).
+
+
+    Readings. The epidemic model is that of the cited work: a system for the probabilities of infection, which
+    treats the states of the nodes as independent, and not the random process. An epidemic "lingers" when the
+    expected number of infected nodes is eventually at least a positive constant, the same for all initial
+    states but the healthy one. Paths and loops are walks and closed walks. "Approximates" means an upper bound
+    and the term of first order. The eigenvector u is the unit eigenvector with nonnegative entries (E3). The
+    algorithms are programs that use only additions, subtractions, multiplications, comparisons and a
+    computation of eigenvalues whose cost is a parameter; reading a matrix entry and handling sets are not
+    counted. The time linear in the number of edges for the computation of the eigenvalue is a hypothesis of
+    the bounds on the costs. The list is in docs/Tong2010/REPORT.md, Section 6.
+
+
+    Added hypotheses. At least two nodes for the threshold, since 1/lambda is not defined for one node.
+
+
+    Proofs. The paper has no formal proofs. Where it gives a reason, the proof follows it; for the other
+    claims, and for the infection above the threshold, whose proof in the cited work has an error, the
+    arguments are the formalization's (docs/Tong2010/REPORT.md, Sections 2 and 7).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.6 sub-agent: the statements of the library and of the Challenge, against the paper"
+    - "Claude Opus 5.6 sub-agent: the proofs, against the reasons that the paper gives and the cited sources, and the findings"
+    - "Claude Opus 5.6 sub-agent: the report and the README, with the findings and the account of the literature, against the paper, the sources and the Lean code"
+  notes: >-
+    Independent agents checked the statements against the paper, compared the proofs with the paper's reasons
+    and with the cited sources, and checked the findings of the report by separate computations. No person has
+    reviewed the work.
+
+alignment:
+  namespace: "Tong2010Challenge"
+  statements:
+    - source: "Section 2, Table 1, p. 1092"
+      lean: "Tong2010Challenge.first_eigenpair"
+      module: "Tong2010.Challenge"
+      status: "proved"
+      note: "lambda is an eigenvalue of largest modulus, with a unique nonnegative unit eigenvector, which is positive"
+    - source: "Footnote 1, p. 1091"
+      lean: "Tong2010Challenge.unique_eigenvalue_of_largest_modulus"
+      module: "Tong2010.Challenge"
+      status: "proved, corrected"
+      note: "only one eigenvalue has the largest modulus exactly when the graph is not bipartite (E2)"
+    - source: "Section 3.2, p. 1092"
+      lean: "Tong2010Challenge.epidemic_threshold"
+      module: "Tong2010.Challenge"
+      status: "proved"
+      note: "the epidemic threshold of the SIS model is 1/lambda, and no other number"
+    - source: "Section 3.2, p. 1092"
+      lean: "Tong2010Challenge.quickly_extinguished"
+      module: "Tong2010.Challenge"
+      status: "proved"
+      note: "below the threshold, the expected number of infected nodes decreases exponentially"
+    - source: "Section 3.2, p. 1092"
+      lean: "Tong2010Challenge.epidemic_of_larger_vulnerability"
+      module: "Tong2010.Challenge"
+      status: "proved"
+      note: "a virus that is not extinguished on a graph lingers on every graph with a larger lambda"
+    - source: "Section 6.2.2, p. 1094"
+      lean: "Tong2010Challenge.immunization"
+      module: "Tong2010.Challenge"
+      status: "proved"
+      note: "deleting a set of nodes prevents an epidemic when the remaining first eigenvalue is small enough"
+    - source: "Section 3.2, p. 1092"
+      lean: "Tong2010Challenge.paths"
+      module: "Tong2010.Challenge"
+      status: "proved"
+      note: "lambda is the rate of growth of the number of walks"
+    - source: "Section 3.2, p. 1092"
+      lean: "Tong2010Challenge.loops"
+      module: "Tong2010.Challenge"
+      status: "proved"
+      note: "lambda is the rate of growth of the number of closed walks, along the even lengths for a bipartite graph"
+    - source: "Section 4, equation (2), p. 1092"
+      lean: "Tong2010Challenge.shield_value_approximates"
+      module: "Tong2010.Challenge"
+      status: "proved"
+      note: "the Shield-value is an upper bound of the eigen-drop and its term of first order"
+    - source: "Section 4, p. 1092"
+      lean: "Tong2010Challenge.shield_value_intuition"
+      module: "Tong2010.Challenge"
+      status: "proved"
+      note: "higher scores and fewer edges inside the set give a higher Shield-value"
+    - source: "Section 5.1, the computation of eigenvalues, pp. 1092-1093"
+      lean: "Tong2010Challenge.nonempty_eigenSolver"
+      module: "Tong2010.Challenge"
+      status: "proved"
+      note: "what the programs assume of the computation of eigenvalues exists for every connected graph"
+    - source: "Section 5.1, Com-Eigs, and footnote 3, pp. 1092-1093"
+      lean: "Tong2010Challenge.com_eigs"
+      module: "Tong2010.Challenge"
+      status: "proved"
+      note: "Com-Eigs finds the largest eigen-drop, with its cost"
+    - source: "Section 5.1, Com-Eval, p. 1093"
+      lean: "Tong2010Challenge.com_eval"
+      module: "Tong2010.Challenge"
+      status: "proved"
+      note: "Com-Eval finds the highest Shield-value, with its cost"
+    - source: "Footnote 2, p. 1092"
+      lean: "Tong2010Challenge.com_eigs_not_com_eval"
+      module: "Tong2010.Challenge"
+      status: "proved, corrected"
+      note: "Com-Eigs and Com-Eval can choose different sets (E5)"
+    - source: "Section 5.2, Algorithm 1, p. 1093"
+      lean: "Tong2010Challenge.net_shield"
+      module: "Tong2010.Challenge"
+      status: "proved"
+      note: "each node that NetShield selects gives the highest Shield-value with those selected before it"
+    - source: "Sections 6.3 and 8, pp. 1094-1095"
+      lean: "Tong2010Challenge.net_shield_cost"
+      module: "Tong2010.Challenge"
+      status: "proved"
+      note: "the cost of NetShield, linear in the number of edges for a fixed k"
+    - source: "Abstract and Sections 1, 6.2.2 and 8, pp. 1091, 1094-1095"
+      lean: "Tong2010Challenge.net_shield_not_optimal"
+      module: "Tong2010.Challenge"
+      status: "proved, corrected"
+      note: "NetShield misses the best pair of nodes on a path with five nodes (E1)"
+
+acknowledgements: >-
+  Mathlib (graphs, adjacency matrices, the spectral theorem, the principle of Rayleigh). MarkovChains, for the
+  theorem of Perron and Frobenius. The libraries of the collection, NetworkScience and NetSciConnectivity.
