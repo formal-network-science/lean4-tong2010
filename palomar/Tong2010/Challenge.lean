@@ -7,6 +7,8 @@ public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
+-- Fixes the instance `ContinuousSMul ℝ ℝ` in `HasDerivAt`, the same here as in the Solution.
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
 
 /-! # Tong, Prakash, Tsourakakis, Eliassi-Rad, Faloutsos, Chau 2010: the statements of record
 
@@ -278,6 +280,8 @@ end Tong2010
 
 end
 -- END SHARED DEFINITIONS
+
+public section
 
 namespace Tong2010Challenge
 
