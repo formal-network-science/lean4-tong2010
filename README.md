@@ -93,7 +93,7 @@ claim, the formal proof follows it; the other arguments are the formalization's 
 | --- | --- |
 | Mathlib | graphs and their adjacency matrices, walks, the spectral theorem, the principle of Rayleigh |
 | [lean4-markov-chains](https://github.com/vltanh/lean4-markov-chains) (`MarkovChains`) | the theorem of Perron and Frobenius for irreducible matrices, and the convergence of the powers of a primitive one |
-| [lean4-netsci](https://github.com/formal-network-science/lean4-netsci) (`NetworkScience`), [lean4-netsci-connectivity](https://github.com/formal-network-science/lean4-netsci-connectivity) (`NetSciConnectivity`) | the libraries of the collection and of the hub, which every paper of the hub requires |
+| [lean4-netsci](https://github.com/formal-network-science/lean4-netsci) (`NetworkScience`), [lean4-netsci-connectivity](https://github.com/formal-network-science/lean4-netsci-connectivity) (`NetSciConnectivity`) | the libraries of the collection and of the hub, which every paper of the hub requires; the first has the eigenvalues of a matrix as the numbers with an eigenvector |
 
 ## Palomar
 

@@ -268,4 +268,5 @@ alignment:
 
 acknowledgements: >-
   Mathlib (graphs, adjacency matrices, the spectral theorem, the principle of Rayleigh). MarkovChains, for the
-  theorem of Perron and Frobenius. The libraries of the collection, NetworkScience and NetSciConnectivity.
+  theorem of Perron and Frobenius. The libraries of the collection, NetworkScience and NetSciConnectivity:
+  the eigenvalues of a matrix as the numbers with an eigenvector.

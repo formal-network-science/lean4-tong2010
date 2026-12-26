@@ -2,7 +2,16 @@ module
 
 public meta import Lean.Elab.Command
 public meta import Lean.DocString
--- One `import all MarkovChains
+-- One `import all` line per module of the libraries, so that proofs are visible to the dependency
+-- traversal (the module system hides them from a plain `import`): every module of `Tong2010/`
+-- (`Basic/`, `External/` and the paper's library), the paper's Solution in `palomar/`, but not the
+-- Challenge, which holds a copy of the paper's definitions under the library's names, and every
+-- module of the libraries that this repository requires. Generate the lines with
+--   { find Tong2010 -name '*.lean'; (cd palomar && find . -name Solution.lean)
+--     for p in MarkovChains NetworkScience NetSciConnectivity; do
+--       (cd .lake/packages/$p && find $p -name '*.lean' && ls $p.lean); done; } |
+--     sed 's#^\./##; s/\.lean$//; s#/#.#g; s/^/import all /' | sort -u
+import all MarkovChains
 import all MarkovChains.Basic
 import all MarkovChains.Convergence.Basic
 import all MarkovChains.Convergence.Contraction
@@ -14,13 +23,26 @@ import all MarkovChains.Reversible.Basic
 import all MarkovChains.Stationary.Basic
 import all NetSciConnectivity
 import all NetworkScience
+import all NetworkScience.ForMathlib.Algebra.BigOperators.DyadSum
 import all NetworkScience.ForMathlib.Algebra.BigOperators.FinPairs
 import all NetworkScience.ForMathlib.Algebra.BigOperators.Sym2
+import all NetworkScience.ForMathlib.Analysis.GeneralizedIterativeScaling
 import all NetworkScience.ForMathlib.Combinatorics.ClassCount
 import all NetworkScience.ForMathlib.Combinatorics.Pairing
+import all NetworkScience.ForMathlib.Combinatorics.SimpleGraph.SupEdge
+import all NetworkScience.ForMathlib.Combinatorics.SimpleGraph.Switching
+import all NetworkScience.ForMathlib.Data.Multiset.MapEq
+import all NetworkScience.ForMathlib.Data.Nat.DigitsUnique
+import all NetworkScience.ForMathlib.LinearAlgebra.Matrix.Irreducible
+import all NetworkScience.ForMathlib.LinearAlgebra.Matrix.Spectrum
 import all NetworkScience.ForMathlib.MeasureTheory.Integral.Dirichlet
+import all NetworkScience.ForMathlib.Order.EventuallyConst
+import all NetworkScience.ForMathlib.Probability.Binomial
+import all NetworkScience.ForMathlib.Probability.ChiSquared
+import all NetworkScience.ForMathlib.Probability.FiniteExponentialFamily
 import all NetworkScience.ForMathlib.Probability.Poisson
 import all NetworkScience.ForMathlib.Probability.PoissonSplitting
+import all NetworkScience.ForMathlib.Probability.SetBernoulli
 import all NetworkScience.Multigraph.Basic
 import all NetworkScience.Multigraph.Blocks
 import all NetworkScience.Multigraph.Configuration

@@ -1,6 +1,7 @@
 module
 
 public import MarkovChains.PerronFrobenius.Basic
+public import NetworkScience.ForMathlib.LinearAlgebra.Matrix.Spectrum
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Algebra.Order.Star.Real
 
@@ -16,26 +17,16 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ}
 
-/-- A real number is an eigenvalue of a matrix exactly when it has an eigenvector. -/
-theorem mem_spectrum_iff_exists_mulVec_eq {μ : ℝ} :
-    μ ∈ spectrum ℝ A ↔ ∃ v ≠ 0, A *ᵥ v = μ • v := by
-  rw [spectrum.mem_iff, isUnit_iff_isUnit_det, isUnit_iff_ne_zero, not_not,
-    ← exists_mulVec_eq_zero_iff]
-  refine exists_congr fun v => and_congr_right fun _ => ?_
-  rw [sub_mulVec, sub_eq_zero, Algebra.algebraMap_eq_smul_one, smul_mulVec, one_mulVec, eq_comm]
-
 /-- A real eigenvalue is an eigenvalue of the complex matrix. -/
 theorem ofReal_mem_spectrum {μ : ℝ} (hμ : μ ∈ spectrum ℝ A) :
     (μ : ℂ) ∈ spectrum ℂ (A.map ((↑) : ℝ → ℂ)) := by
   obtain ⟨v, hv, h⟩ := mem_spectrum_iff_exists_mulVec_eq.1 hμ
-  rw [spectrum.mem_iff, isUnit_iff_isUnit_det, isUnit_iff_ne_zero, not_not,
-    ← exists_mulVec_eq_zero_iff]
-  refine ⟨fun i => (v i : ℂ), fun h0 => hv (funext fun i => by simpa using congrFun h0 i), ?_⟩
-  rw [sub_mulVec, sub_eq_zero, Algebra.algebraMap_eq_smul_one, smul_mulVec, one_mulVec]
+  refine mem_spectrum_iff_exists_mulVec_eq.2
+    ⟨fun i => (v i : ℂ), fun h0 => hv (funext fun i => by simpa using congrFun h0 i), ?_⟩
   ext i
   have := congrFun h i
   simp only [mulVec, dotProduct, Pi.smul_apply, smul_eq_mul, map_apply] at this ⊢
-  exact_mod_cast this.symm
+  exact_mod_cast this
 
 /-- Every real eigenvalue has modulus at most the spectral radius. -/
 theorem abs_le_perronRoot {μ : ℝ} (hμ : μ ∈ spectrum ℝ A) : |μ| ≤ perronRoot A := by
