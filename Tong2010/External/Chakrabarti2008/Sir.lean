@@ -12,8 +12,10 @@ for good: `s` and `x` are the probabilities that a node is susceptible and infec
 
 `s' = s ζ`, `x' = (1 - d) x + s (1 - ζ)`.
 
-The source gives no proof. The two proofs here pair the state with the positive unit eigenvector `u` of the
-adjacency matrix. -/
+Like the system NLDS, these equations take the states of the nodes to be independent. In the random process
+itself, the expected number of nodes that are ever infected is at most the number of nodes times the initial
+one, above the threshold too. The source gives no proof. The two proofs here pair the state with the positive
+unit eigenvector `u` of the adjacency matrix. -/
 
 @[expose] public section
 

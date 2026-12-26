@@ -153,7 +153,8 @@ theorem com_eval (E : EigenSolver G) {k : ℕ} (hk : k ≤ n) :
   · subst hT
     obtain ⟨L, hL, rfl⟩ := exists_mem_subsets T
     have := h2 L hL
-    rw [hval, val_evalShieldValue E (mem_subsets hL).1, val_evalShieldValue E (hval ▸ (mem_subsets h1).1)] at this
+    rw [hval, val_evalShieldValue E (mem_subsets hL).1,
+      val_evalShieldValue E (hval ▸ (mem_subsets h1).1)] at this
     rw [← hval] at this
     exact this
   · have hcost : (comEval (G.adjMatrix ℝ) k).cost E ≤ ((subsets n k).map fun S =>

@@ -12,15 +12,20 @@ curing rate `d` (`δ`) on a connected graph with adjacency matrix `A`, and its T
 epidemic threshold is `1 / λ`, where `λ` is the largest eigenvalue of `A`.
 
 The source derives the system from the random process under an independence assumption, and its `p i` are
-the probabilities of this approximation. In the random process itself, on a finite graph, the state without
-infection is reached with probability `1`, as the source says.
+the probabilities of this approximation. In the random process itself, on a finite graph and for `b < 1`, the
+state without infection is reached with probability `1`.
 
 Below the threshold the proof is the source's, which bounds the system by its linearization. Above it, the
-source linearizes the system at `0` and refers to the theory of dynamical systems; the proof here pairs the
-state with the positive unit eigenvector `u` of `A`, and gives a lower bound that is the same for all
-initial states. At the threshold, `b / d = 1 / λ`, the source's Theorem 2 says that the infection does not
-die out. This case is not stated here, and it fails on a single edge with `b = d < 1`: from two equal
-probabilities `q`, a step gives `q - d (1 - d) q²`, so that the infection dies out. -/
+source linearizes the system at `0` and quotes a criterion of the theory of dynamical systems, which gives
+stability when the eigenvalues are less than `1` in modulus, and not instability in the other case. The
+proof here pairs the state with the positive unit eigenvector `u` of `A`, and gives a lower bound that is the
+same for all initial states.
+
+At the threshold, `b / d = 1 / λ`, the source's Theorem 2 says that the infection does not die out. S. Xu,
+W. Lu and L. Xu, *Push- and pull-based epidemic spreading in networks*, ACM Transactions on Autonomous and
+Adaptive Systems 7 (2012), no. 3, article 32, found the error in its proof, and showed that the infection
+can die out at the threshold, on a single edge. For the system NLDS on a single edge with `b = d < 1`, a step
+from two equal probabilities `q` gives `q - d (1 - d) q²`. The case of equality is not stated here. -/
 
 @[expose] public section
 
@@ -217,8 +222,8 @@ theorem perronRoot_system_le [Nonempty V] (hb : b ∈ Set.Ioc (0 : ℝ) 1) (hd :
 
 /-- **Theorems 3 and 4** (`chakrabarti2008:thm3`): the sum of the probabilities of infection is at most the
 number of nodes times a power of `1 - d + b λ`, which is less than `1` below the threshold. The graph need
-not be connected. The argument is the source's: the state is at most `Sᵗ` applied to the initial state,
-where `S = (1 - d) I + b A`. -/
+not be connected. The argument is the source's: the state is at most `Sᵗ` applied to the initial state, where
+`S = (1 - d) I + b A`. The initial state is bounded here by the vector of ones. -/
 theorem exponential_decay (hb : b ∈ Set.Ioc (0 : ℝ) 1) (hd : d ∈ Set.Ioc (0 : ℝ) 1) {p : V → ℝ}
     (hp : ∀ i, p i ∈ Set.Icc (0 : ℝ) 1) (t : ℕ) :
     ∑ i, (nlds G b d)^[t] p i ≤
@@ -252,11 +257,11 @@ theorem exponential_decay (hb : b ∈ Set.Ioc (0 : ℝ) 1) (hd : d ∈ Set.Ioc (
     _ ≤ _ := mul_le_mul_of_nonneg_left
         (pow_le_pow_left₀ (perronRoot_nonneg S) (perronRoot_system_le hb hd) t) (Nat.cast_nonneg _)
 
-/-- **Theorem 2** (`chakrabarti2008:thm2`), for a strength that is not equal to the threshold: above the threshold, `1 / λ < b / d`, the sum of the
-probabilities of infection is eventually at least a positive constant, the same for all initial
-probabilities that are not all `0`. Argument: `⟨u, p⟩` grows by a constant factor larger than `1` while the
-sum of the probabilities is small, and one step from a state in which it is not small keeps a constant
-part of it. -/
+/-- **Theorem 2** (`chakrabarti2008:thm2`), for a strength that is not equal to the threshold: if
+`1 / λ < b / d`, the sum of the probabilities of infection is eventually at least a positive constant, the
+same for all initial probabilities that are not all `0`. The argument is not the source's: `⟨u, p⟩` grows by
+a constant factor larger than `1` while the sum of the probabilities is small, and one step from a state in
+which it is not small keeps a constant part of it. -/
 theorem lingers [Nontrivial V] (hG : G.Connected) (hb : b ∈ Set.Ioc (0 : ℝ) 1)
     (hd : d ∈ Set.Ioc (0 : ℝ) 1) (h : d < b * perronRoot (G.adjMatrix ℝ)) :
     ∃ ε > 0, ∀ p : V → ℝ, (∀ i, p i ∈ Set.Icc 0 1) → p ≠ 0 →

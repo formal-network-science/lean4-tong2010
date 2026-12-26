@@ -183,8 +183,9 @@ theorem tree_deleted_two : 3 / 2 ≤ deletedEigenvalue (tree.adjMatrix ℝ) {2} 
   fin_cases i <;> simp [tree] <;> norm_num
 
 /-- **Footnote 2** (`fn2`): Com-Eigs does not always solve Problem 3, the choice of `k` nodes with the
-highest Shield-value of equation (2). On the tree, with `k = 1`, Com-Eval returns the node `2`, which has the
-highest eigen-score, but the deletion of the node `4` has a larger eigen-drop. -/
+highest Shield-value of equation (2). It does if the Shield-value is taken to be the eigen-drop (`com_eigs`).
+On the tree, with `k = 1`, Com-Eval returns the node `2`, which has the highest eigen-score, but the deletion
+of the node `4` has a larger eigen-drop. -/
 theorem com_eigs_not_com_eval :
     ∃ (n k : ℕ) (G : SimpleGraph (Fin n)) (_ : DecidableRel G.Adj), G.Connected ∧ k ≤ n ∧
       ∀ E : EigenSolver G,

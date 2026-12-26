@@ -5,7 +5,7 @@ public import Tong2010.Basic.Combinatorics.SimpleGraph.Perron
 /-! # Kleinberg 1999: the procedure Iterate (HITS)
 
 J. M. Kleinberg, *Authoritative sources in a hyperlinked environment*, Journal of the ACM 46 (1999),
-604–632, Section 3.
+604–632, Section 3. The paper cites the version of the conference SODA 1998.
 
 The procedure Iterate computes authority weights `x` and hub weights `y` of the pages of a linked
 collection with adjacency matrix `A`. It starts from vectors of ones, and alternates the operations

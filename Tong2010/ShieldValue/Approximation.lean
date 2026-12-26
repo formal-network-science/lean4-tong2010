@@ -6,7 +6,10 @@ public import Tong2010.ShieldValue.Basic
 
 The deletion of a set `S` of nodes replaces the entries of `A` in the rows and the columns of `S` by `0`,
 up to eigenvalues `0`. The Shield-value is the term of first order of the change of the first eigenvalue,
-and an upper bound of the eigen-drop. -/
+and an upper bound of the eigen-drop. The paper gives neither statement. The upper bound is the lower bound
+of C. Li, H. Wang and P. Van Mieghem for the spectral radius of a graph without `m` of its nodes, *Bounds for
+the spectral radius of a graph when nodes are removed*, Linear Algebra and its Applications 437 (2012),
+319–323. -/
 
 @[expose] public section
 
