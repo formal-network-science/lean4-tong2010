@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Tong2010.Challenge",
+  "solution_module": "Tong2010.Solution",
+  "theorem_names": [
+    "Tong2010Challenge.first_eigenpair",
+    "Tong2010Challenge.unique_eigenvalue_of_largest_modulus",
+    "Tong2010Challenge.epidemic_threshold",
+    "Tong2010Challenge.quickly_extinguished",
+    "Tong2010Challenge.epidemic_of_larger_vulnerability",
+    "Tong2010Challenge.immunization",
+    "Tong2010Challenge.paths",
+    "Tong2010Challenge.loops",
+    "Tong2010Challenge.shield_value_approximates",
+    "Tong2010Challenge.shield_value_intuition",
+    "Tong2010Challenge.nonempty_eigenSolver",
+    "Tong2010Challenge.com_eigs",
+    "Tong2010Challenge.com_eval",
+    "Tong2010Challenge.com_eigs_not_com_eval",
+    "Tong2010Challenge.net_shield",
+    "Tong2010Challenge.net_shield_cost",
+    "Tong2010Challenge.net_shield_not_optimal"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

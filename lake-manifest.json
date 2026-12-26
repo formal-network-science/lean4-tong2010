@@ -39,7 +39,7 @@
    "name": "MarkovChains",
    "manifestFile": "lake-manifest.json",
    "inputRev": "0b2fef5ed2b7a675eba63ae77f493dd18f78d25d",
-   "inherited": true,
+   "inherited": false,
    "configFile": "lakefile.toml"},
   {"url": "https://github.com/leanprover-community/plausible",
    "type": "git",

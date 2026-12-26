@@ -21,6 +21,12 @@ name = "NetSciConnectivity"
 git = "https://github.com/formal-network-science/lean4-netsci-connectivity"
 rev = "68a41c683a2f301ae9a631a8d2d0eafb0a26a2a5"
 
+# Perron-Frobenius theory: the largest eigenvalue of a connected graph and its eigenvector.
+[[require]]
+name = "MarkovChains"
+git = "https://github.com/vltanh/lean4-markov-chains"
+rev = "0b2fef5ed2b7a675eba63ae77f493dd18f78d25d"
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"

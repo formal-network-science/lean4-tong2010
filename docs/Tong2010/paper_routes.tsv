@@ -1,0 +1,39 @@
+# label	environment	proved	cited statements
+# The paper has no numbered theorem, no proof, and no TeX source here: the labels are the
+# formalization's, one per claim, named after its place (sec3.2, table1, fn2 for footnote 2, alg:1) and its
+# content. A claim that the paper derives, in its text, from another claim or from a cited work has
+# proved = 1 and names it; the others have proved = 0. The results of other works that the paper cites
+# have rows of their own, named after the work.
+fn1	claim	0
+table1:u	claim	0
+sec3.2:threshold	claim	1	chakrabarti2008:thm3,chakrabarti2008:thm2
+sec3.2:extinguished	claim	1	chakrabarti2008:thm3
+sec3.2:larger	claim	1	chakrabarti2008:thm3,chakrabarti2008:thm2
+sec3.2:paths	claim	0
+sec3.2:loops	claim	0
+sec4:approximation	claim	0
+sec4:intuition	claim	0
+fn2	claim	0
+fn3	claim	0
+sec5.1:com-eigs	claim	1	fn3
+sec5.1:years	claim	0
+sec5.1:com-eval-cost	claim	0
+sec5.1:months	claim	0
+sec5.2:individual	claim	0
+sec5.2:greedy	claim	0
+sec5.2:exclude	claim	0
+alg:1	claim	1	sec5.2:greedy,sec5.2:exclude
+sec6.1:bipartite	claim	0
+sec6.2.2:immunization	claim	1	chakrabarti2008:thm3
+sec6.2.2:strength	claim	1	chakrabarti2008:thm3,chakrabarti2008:thm2
+sec6.2.2:individual	claim	0
+fn6	claim	1	chakrabarti2008:sir-below,chakrabarti2008:sir-above
+fn7	claim	1	kleinberg1999:thm3.2
+fn7:bipartite	claim	0
+sec8:linear	claim	0
+sec8:optimal	claim	0
+chakrabarti2008:thm3	cited	0
+chakrabarti2008:thm2	cited	0
+chakrabarti2008:sir-below	cited	0
+chakrabarti2008:sir-above	cited	0
+kleinberg1999:thm3.2	cited	0

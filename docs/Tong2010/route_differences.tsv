@@ -1,0 +1,4 @@
+# label	difference	reason
+# The differences between the routes of the paper (paper_routes.tsv) and of the formal proofs that
+# scripts/route_check.py reports, each with its reason. "*" stands for every result.
+#
