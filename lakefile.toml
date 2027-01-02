@@ -13,13 +13,13 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "NetworkScience"
 git = "https://github.com/formal-network-science/lean4-netsci"
-rev = "78578cc6543a9511477437727cc330846bf55712"
+rev = "fbc53509c660ecb0b549ba6003864cc802df3d7d"
 
 # The hub of this paper: Connectivity optimization.
 [[require]]
 name = "NetSciConnectivity"
 git = "https://github.com/formal-network-science/lean4-netsci-connectivity"
-rev = "4031b742c86ee406420953921dbb6ddbce86c995"
+rev = "c28bdfb4df3a846b92b34f8cadbb4ead168a0380"
 
 # Perron-Frobenius theory: the largest eigenvalue of a connected graph and its eigenvector.
 [[require]]
